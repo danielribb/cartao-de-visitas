@@ -33,6 +33,10 @@ func main(){
 		}
 	})
 
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request){
+		http.ServeFile(w,r, "public/index.html")
+	})
+
 	log.Println("Servidor rodando em http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))
 }
