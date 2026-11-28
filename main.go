@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 )
 
 type Sobre struct {
@@ -17,11 +18,14 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /api/saude", func(w http.ResponseWriter, r *http.Request) {
+		inicio := time.Now()
 		w.Header().Set("Content-type", "application/json")
 		w.Write([]byte(`{"status": "ok"}`))
+		log.Printf("%s %s levou %v", r.Method, r.URL.Path, time.Since(inicio))
 	})
 
 	mux.HandleFunc("GET /api/sobre", func(w http.ResponseWriter, r *http.Request) {
+		inicio := time.Now()
 		sobre := Sobre{
 			Nome:        "Daniel Ribeiro",
 			Cargo:       "Estágio Backend",
@@ -32,10 +36,13 @@ func main() {
 		if err := json.NewEncoder(w).Encode(sobre); err != nil {
 			log.Println("Erro ao escrever no json", err)
 		}
+		log.Printf("%s %s levou %v", r.Method, r.URL.Path, time.Since(inicio))
 	})
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		inicio := time.Now()
 		http.ServeFile(w, r, "public/index.html")
+		log.Printf("%s %s levou %v", r.Method, r.URL.Path, time.Since(inicio))
 	})
 
 	porta := os.Getenv("PORTA")
