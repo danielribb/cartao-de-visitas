@@ -1,0 +1,6 @@
+# o programa gerado pelo go build
+cartao-de-visitas
+
+# configurações locais, que podem ter senhas
+.env
+
