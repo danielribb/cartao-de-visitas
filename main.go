@@ -1,29 +1,30 @@
 package main
 
 import (
+	"encoding/json"
 	"log"
 	"net/http"
-	"encoding/json"
+	"os"
 )
 
 type Sobre struct {
-	Nome string `json:"nome"`
-	Cargo string `json:"cargo"`
+	Nome        string   `json:"nome"`
+	Cargo       string   `json:"cargo"`
 	Tecnologias []string `json:"tecnologias"`
 }
 
-func main(){
-	mux := http.NewServeMux();
+func main() {
+	mux := http.NewServeMux()
 
-	mux.HandleFunc("GET /api/saude", func(w http.ResponseWriter, r *http.Request){
+	mux.HandleFunc("GET /api/saude", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-type", "application/json")
 		w.Write([]byte(`{"status": "ok"}`))
 	})
 
-	mux.HandleFunc("GET /api/sobre", func(w http.ResponseWriter, r *http.Request){
+	mux.HandleFunc("GET /api/sobre", func(w http.ResponseWriter, r *http.Request) {
 		sobre := Sobre{
-			Nome: "Daniel Ribeiro",
-			Cargo: "Estágio Backend",
+			Nome:        "Daniel Ribeiro",
+			Cargo:       "Estágio Backend",
 			Tecnologias: []string{"GO", "HTTP", "GIT", "LINUX"},
 		}
 
@@ -33,10 +34,15 @@ func main(){
 		}
 	})
 
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request){
-		http.ServeFile(w,r, "public/index.html")
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "public/index.html")
 	})
 
-	log.Println("Servidor rodando em http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+	porta := os.Getenv("PORTA")
+	if porta == "" {
+		porta = "8080"
+	}
+
+	log.Println("Servidor rodando em http://localhost:" + porta)
+	log.Fatal(http.ListenAndServe(":"+porta, mux))
 }
