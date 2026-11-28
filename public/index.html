@@ -13,10 +13,29 @@
     <h1>Daniel Ribeiro</h1>
     <p>Estagiário de backend, estudando para virar dev Go.</p>
   </header>
-
   <main>
     <h2>Sobre mim</h2>
     <p>Escreva aqui um parágrafo sobre você.</p>
+    <h2>O que estou estudando</h2>
+    <button id="carregar">Carregar da API</button>
+    <p id="resultado"></p>
   </main>
+  <script>
+    const botao = document.getElementById("carregar");
+    const resultado = document.getElementById("resultado");
+
+    botao.addEventListener("click", async () => {
+      const resposta = await fetch("/api/sobre");
+
+      if (!resposta.ok) {
+        resultado.textContent = "Erro: " + resposta.status;
+        return;
+      }
+
+      const dados = await resposta.json();
+      resultado.textContent = dados.nome + ", " + dados.cargo +
+        ". Estudando: " + dados.tecnologias.join(", ") + ".";
+    });   
+</script>
 </body>
 </html>
